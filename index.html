@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaffi Pay - Paiement Sécurisé</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-top">
+                <button class="header-btn close-btn" onclick="closeApp()">✕</button>
+                <div class="app-title">Kaffi Pay</div>
+                <button class="header-btn menu-btn">⋮</button>
+            </div>
+            <div class="header-subtitle">pay01.netlify.app</div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-content">
+            <!-- Home Screen -->
+            <div id="homeScreen" class="screen active">
+                <div class="logo-section">
+                    <div class="kaffi-logo">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23d4af37' stroke='%234a5f8f' stroke-width='2'/%3E%3Ctext x='50' y='65' font-size='40' font-weight='bold' fill='%234a5f8f' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E" alt="Kaffi Pay">
+                    </div>
+                    <h1>KaffiPay</h1>
+                    <p class="subtitle">Echange 1xBet - Waafi · Djibouti</p>
+                </div>
+
+                <div class="security-badge">
+                    <span class="lock-icon">🔒</span>
+                    <span>Sécurisé</span>
+                </div>
+
+                <!-- Promo Code Section -->
+                <div class="promo-section">
+                    <p class="promo-text">Soumettez votre ordre de <strong>dépôt ou retrait 1xBet</strong> — un agent le traite sous 5 à 15 minutes.</p>
+                </div>
+
+                <!-- Promo Code -->
+                <div class="promo-code-box">
+                    <div class="promo-icon">🎁</div>
+                    <div class="promo-content">
+                        <p>Code promo pour réduire vos pertes :</p>
+                        <div class="promo-code">kaffi10</div>
+                    </div>
+                    <button class="copy-btn" onclick="copyPromoCode()">📋 Copier</button>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="action-btn deposit-btn" onclick="showScreen('depositScreen')">
+                        <span class="btn-icon">👜</span>
+                        Dépôt 1xBet
+                    </button>
+                    <button class="action-btn withdrawal-btn" onclick="showScreen('withdrawalScreen')">
+                        <span class="btn-icon">👜</span>
+                        Retrait 1xBet
+                    </button>
+                </div>
+
+                <!-- Deposit Section -->
+                <div class="section-box">
+                    <h2>💰 Dépôt 1xBet</h2>
+                    <p>Rechargez votre compte 1xBet via Waafi</p>
+
+                    <div class="form-group">
+                        <label>ENVOYEZ D'ABORD VOTRE PAIEMENT À :</label>
+                        <div class="info-box">
+                            <div class="info-row">
+                                <span class="info-label">📱 Numéro Waafi</span>
+                                <span class="info-value" id="waafi-number-display">77043065</span>
+                                <button class="copy-small" onclick="copyToClipboard('77043065')">📋</button>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">👤 Nom du compte</span>
+                                <span class="info-value">Abdirahmab Abdi</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>💵 MONTANT (MIN. 50 DJF)</label>
+                        <input type="number" id="depositAmount" placeholder="Ex: 1000" min="50">
+                    </div>
+
+                    <div class="form-group">
+                        <label>🆔 ID COMPTE 1XBET</label>
+                        <input type="text" id="deposit1xbetId" placeholder="Ex: 123456789">
+                    </div>
+
+                    <div class="form-group">
+                        <label>🔐 HASH TRANSACTION WAAFI</label>
+                        <input type="text" id="depositTxHash" placeholder="Transaction hash">
+                    </div>
+
+                    <button class="submit-btn" onclick="submitDeposit()">Soumettre l'Ordre</button>
+                </div>
+            </div>
+
+            <!-- Deposit Screen -->
+            <div id="depositScreen" class="screen">
+                <div class="screen-header">
+                    <button class="back-btn" onclick="showScreen('homeScreen')">← Retour</button>
+                    <h2>Kaffi Pay</h2>
+                    <div class="placeholder"></div>
+                </div>
+
+                <div class="section-box">
+                    <h2>💰 Dépôt 1xBet</h2>
+                    <p>Rechargez votre compte 1xBet via Waafi</p>
+
+                    <div class="form-group">
+                        <label>ENVOYEZ D'ABORD VOTRE PAIEMENT À :</label>
+                        <div class="info-box">
+                            <div class="info-row">
+                                <span class="info-label">📱 Numéro Waafi</span>
+                                <span class="info-value">77043065</span>
+                                <button class="copy-small" onclick="copyToClipboard('77043065')">📋</button>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">👤 Nom du compte</span>
+                                <span class="info-value">Abdirahmab Abdi</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>💵 MONTANT (MIN. 50 DJF)</label>
+                        <input type="number" id="depositAmount2" placeholder="Ex: 1000" min="50">
+                    </div>
+
+                    <div class="form-group">
+                        <label>🆔 ID COMPTE 1XBET</label>
+                        <input type="text" id="deposit1xbetId2" placeholder="Ex: 123456789">
+                    </div>
+
+                    <div class="form-group">
+                        <label>🔐 HASH TRANSACTION WAAFI</label>
+                        <input type="text" id="depositTxHash2" placeholder="Transaction hash">
+                    </div>
+
+                    <button class="submit-btn" onclick="submitDeposit()">Soumettre l'Ordre</button>
+
+                    <div class="support-link">
+                        <span>💬 Support WhatsApp</span>
+                        <span class="support-text">Un problème ?</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Withdrawal Screen -->
+            <div id="withdrawalScreen" class="screen">
+                <div class="screen-header">
+                    <button class="back-btn" onclick="showScreen('homeScreen')">← Retour</button>
+                    <h2>Kaffi Pay</h2>
+                    <div class="placeholder"></div>
+                </div>
+
+                <div class="section-box">
+                    <h2>👜 Retrait 1xBet</h2>
+                    <p>Recevez votre argent sur Waafi</p>
+
+                    <div class="instructions-box">
+                        <h3>📋 Instructions retrait 1xBet</h3>
+                        <div class="instruction-item">
+                            <span class="arrow">→</span>
+                            <span>Allez sur <strong>1xBet</strong> → <strong>Retrait</strong></span>
+                        </div>
+                        <div class="instruction-item">
+                            <span class="arrow">→</span>
+                            <span>Sélectionnez <strong>Espèces</strong></span>
+                        </div>
+                        <div class="instruction-item">
+                            <span class="arrow">→</span>
+                            <span>Choisissez ville <strong>Djibouti</strong></span>
+                        </div>
+                        <div class="instruction-item">
+                            <span class="arrow">→</span>
+                            <span>Sélectionnez rue <strong>Kaffi Activity</strong></span>
+                        </div>
+                        <div class="instruction-item">
+                            <span class="arrow">→</span>
+                            <span>Entrez montant et confirmez</span>
+                        </div>
+                        <div class="instruction-item">
+                            <span class="arrow">→</span>
+                            <span>Copiez le <strong>code de retrait</strong> ci-dessous</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>🔑 CODE DE RETRAIT 1XBET</label>
+                        <input type="text" id="withdrawalCode" placeholder="Ex: RET-XXXXXXXX">
+                    </div>
+
+                    <div class="waafi-section">
+                        <div class="waafi-header">
+                            <div class="waafi-icon">W</div>
+                            <div>
+                                <h4>Waafi Mobile Money</h4>
+                                <p>Réception instantanée</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>📱 VOTRE NUMÉRO WAAFI</label>
+                            <input type="tel" id="withdrawalWaafiNumber" placeholder="Ex: 77XXXXXXXX">
+                        </div>
+
+                        <div class="form-group">
+                            <label>💵 MONTANT (MIN. 250 DJF)</label>
+                            <input type="number" id="withdrawalAmount" placeholder="Ex: 500" min="250">
+                        </div>
+                    </div>
+
+                    <button class="submit-btn" onclick="submitWithdrawal()">Soumettre l'Ordre</button>
+
+                    <div class="support-link">
+                        <span>💬 Support WhatsApp</span>
+                        <span class="support-text">Un problème ?</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Processing Screen -->
+            <div id="processingScreen" class="screen">
+                <div class="screen-header">
+                    <button class="back-btn" onclick="showScreen('homeScreen')">← Retour</button>
+                    <h2>Kaffi Pay</h2>
+                    <div class="placeholder"></div>
+                </div>
+
+                <div class="processing-container">
+                    <div class="hourglass-icon">⏳</div>
+                    <h2>En attente de traitement</h2>
+                    <p>Votre ordre est en cours de traitement. Vous serez crédité très rapidement.</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="order-details-box">
+                    <h3>RÉFÉRENCE DE VOTRE ORDRE</h3>
+                    <div class="order-reference">
+                        <span id="orderRef">KP-RET-499136</span>
+                        <button class="copy-btn-small" onclick="copyOrderRef()">📋 Copier</button>
+                    </div>
+                </div>
+
+                <div class="details-box">
+                    <h4>DÉTAILS</h4>
+                    <div class="detail-row">
+                        <span class="detail-label">Type</span>
+                        <span class="detail-value" id="detailType">Retrait 1xBet</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Montant</span>
+                        <span class="detail-value" id="detailAmount">2000 DJF</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Numéro Waafi</span>
+                        <span class="detail-value" id="detailWaafi">77376135</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Code retrait</span>
+                        <span class="detail-value" id="detailCode">63hh...</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Date</span>
+                        <span class="detail-value" id="detailDate">17/05/2026 03:41:39</span>
+                    </div>
+                </div>
+
+                <div class="progression-section">
+                    <h4>PROGRESSION</h4>
+                </div>
+
+                <div class="support-link">
+                    <span>💬 Support WhatsApp</span>
+                    <span class="support-text">Un problème ?</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>© 2025 Kaffi Pay — Tous droits réservés · Djibouti</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
