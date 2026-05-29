@@ -1,0 +1,74 @@
+// ════════════════════════════════════════════════════
+// KAFFI PAY — Firestore Security Rules
+// Version : Production
+// ════════════════════════════════════════════════════
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── ORDERS ───────────────────────────────────────
+    // Clients : créer et lire leurs propres ordres
+    // Écriture backend via Admin SDK (contourne les règles)
+    match /orders/{orderId} {
+      // Lecture : tout le monde (client suit son ordre par ID)
+      allow read: if true;
+
+      // Création : tout le monde (client soumet un ordre)
+      allow create: if
+        request.resource.data.keys().hasAll(['type','montant','status','createdAt']) &&
+        request.resource.data.montant is number &&
+        request.resource.data.montant > 0 &&
+        request.resource.data.status == 'En attente';
+
+      // Mise à jour : bloquée côté client
+      // (uniquement via Firebase Admin SDK depuis les Cloud Functions)
+      allow update: if false;
+
+      // Suppression : interdite
+      allow delete: if false;
+    }
+
+    // ── WAAFI NOTIFICATIONS ──────────────────────────
+    // Reçoit les notifications MacroDroid
+    // Écriture libre (MacroDroid n'a pas d'auth)
+    match /waafi_notifications/{id} {
+      allow read: if false;       // Jamais lisible côté client
+      allow create: if true;      // MacroDroid peut écrire
+      allow update: if false;     // Uniquement via Admin SDK
+      allow delete: if false;
+    }
+
+    // ── FRAUD LOGS ───────────────────────────────────
+    // Accessible uniquement en backend
+    match /fraud_logs/{id} {
+      allow read, write: if false;
+    }
+
+    // ── ADMIN LOGS ───────────────────────────────────
+    // Accessible uniquement en backend
+    match /admin_logs/{id} {
+      allow read, write: if false;
+    }
+
+    // ── TOUT LE RESTE ────────────────────────────────
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+  }
+}
+
+// ════════════════════════════════════════════════════
+// VERSION DÉVELOPPEMENT (pour tests locaux)
+// Remplacer le contenu ci-dessus par ceci pour dev :
+// ════════════════════════════════════════════════════
+//
+// rules_version = '2';
+// service cloud.firestore {
+//   match /databases/{database}/documents {
+//     match /{document=**} {
+//       allow read, write: if true;
+//     }
+//   }
+// }
